@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Article](paper.pdf) · [LaTeX source](paper.tex) · [Checks](checks/README.md) · [Erdős Problem 719](https://www.erdosproblems.com/719)
+[Article](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4](LEAN.md) · [Checks](checks/README.md) · [Erdős Problem 719](https://www.erdosproblems.com/719)
 
 Take a finite family of distinct *k*-sets, *k* ≥ 2. A face has size *k* − 1. Its degree counts the members containing it. Suppose **each member has at least one face of degree one or two**. There is a polynomial algorithm producing
 
@@ -21,7 +21,7 @@ This is a **partial result** on the Erdős–Sauer problem. In particular the pa
 
 ## Verification
 
-The general proofs are in the [article](paper.pdf). To run the finite checks from the root with Python 3.10 or later, use
+The general proofs are in the [article](paper.pdf). The [Lean 4 supplement](LEAN.md) proves the existence and cost bounds in Theorems 1 and 2, the link reduction with additive defect, the restricted decomposition statements and the necessary condition on shaded subfamilies. The article gives the polynomial time argument and the separation example. To run the finite checks from the root with Python 3.10 or later, use
 
 ```sh
 shasum -a 256 -c SHA256SUMS
