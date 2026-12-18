@@ -1,0 +1,11 @@
+one light vertex per edge, 573 graphs and 321 triple systems
+strictly needed exemptions in the returned covers: 502
+phases 2168 switches 985 primary gains 1014 secondary gains 260
+2048 nonuniform weighted inputs, positive deficits 1346
+exact calls on residual core 3014
+3088 lifted link tests, 35572 outside rows checked
+two forced senders, maximal packing 2 maximum 5
+eleven-triple link lifted using 5 rows and 9 faces
+K4 subdivision: all 3 maxima force shared partners
+double subdivisions of K4 through K9 checked
+15 negative controls rejected

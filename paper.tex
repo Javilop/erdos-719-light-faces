@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={One light face per member},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.16}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-light-faces}{\texttt{github.com/Javilop/erdos-719-light-faces}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\ifodd#1\relax\newpage\else\par\medskip\fi\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+One light face per member\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+For a family of $k$-sets, suppose every member has a
+$(k-1)$-face of degree at most two. We construct a packing
+$P$ and at most $(k-1)|P|$ faces covering everything outside
+$P$. No injectivity of the alternative choices is required.
+The proof pairs some of the rows before choosing the packing.
+A second optimization pays for all the unpaired rows.
+The statement extends to a defect bound with costs on arbitrary
+hypergraphs, and gives a link criterion for Erdős--Sauer.
+
+\sect{1}{The result for sets}
+Let $\F$ be a finite family of distinct $k$-sets, $k\ge2$.
+A \emph{face} has size $k-1$, and its degree counts the members
+containing it. A face of degree one or two is \emph{light}.
+A packing has no repeated face. A cover pays for each member
+by including one of its faces.
+Write $\nu$ for the largest packing size and $\tau$ for the
+least size of a cover.
+
+\heading{Theorem 1}
+If each member has a light face then one can find, in
+polynomial time, a packing $P\subseteq\F$ and a face cover of
+$\F\ol P$ with cost at most $(k-1)|P|$.
+
+We call this conclusion the \emph{packing exception}.
+The packing that it exempts matters when extending the
+construction to a link. For a full cover, the bound used here is
+$\tau(\F)\le(k-1)\nu(\F)$. For $k=3,4$ the factor agrees
+with $\lceil(k+1)/2\rceil$ in Aharoni and Zerbib's
+Conjecture~1.10~\cite{az}. For $k\ge5$ their factor is
+smaller. For $k=2$, the three edges of a triangle satisfy
+Theorem~1 but need two vertices for a full cover, while
+$\nu=1$.
+
+\newsec{2}{A bound with vertex costs}
+Use a finite hypergraph $\HH$ with distinct edges, each of
+size at least two. Give each vertex $v$ a nonnegative cost
+$c_v$ and each edge $e$ a nonnegative budget $b_e$. Write
+$c(S)=\sum_{v\in S}c_v$ and $b(P)=\sum_{e\in P} b_e$.
+Let $\tau_c$ be the minimum cost of a set of vertices meeting
+every edge, and $\nu_b$ the maximum budget of a matching
+(pairwise disjoint edges).
+
+Call a vertex $v$ \emph{available} if it has degree one or
+two in $\HH$ and $c(e\ol\{v\})\le b_e$ for every incident edge
+$e$. Put
+\[
+  \hole=\{e\in\HH:e\text{ has no available vertex}\},\qquad
+  d=\max_{\J\subseteq\hole}(\tau_c(\J)-\nu_b(\J)).
+\]
+The empty choice contributes zero.
+\heading{Theorem 2}
+There is a matching $P$ of $\HH$ with
+$\tau_c(\HH\ol P)\le b(P)+d$.
+
+\newsec{3}{Pairing before optimizing}
+\heading{Proof of Theorem 2}
+In an auxiliary graph, take the edges of $\HH$ as nodes.
+Connect two nodes if they meet at an available vertex of
+degree two. Choose a maximal set of disjoint pairs in this
+graph. For each pair fix one such vertex as its mark.
+Let $B$ be the set of paired edges and $X=\HH\ol B$.
+Every available vertex of an edge in $X$ is private within $X$.
+Otherwise one more pair could be added.
+
+Choose a matching $P$ of the original hypergraph maximizing
+\[
+                 \bigl(|P\cap B|,\ b(P)\bigr)
+\]
+in lexicographic order. Put $P_0=P\cap B$. In particular
+$P_0$ is a maximum matching of $B$. Each of its edges
+belongs to a different pair.
+
+Of the matchings that choose one edge of each of these
+$|P_0|$ pairs and nothing else, choose $Q$ minimizing
+$|Q\cap P_0|$. This is possible since $P_0$ itself is
+one choice. Buy all vertices of every edge of $Q$ except
+its mark, at total cost at most $b(Q)$.
+
+\heading{What the payments cover}
+They meet all of $Q$, since each edge has size at least two.
+An unpaid edge of $B$ must meet $Q$, by maximality in size.
+It can meet a chosen edge only at its mark, hence must be
+its mate. It meets no other chosen edge, since the pairs are
+disjoint and the marks have degree two. If the unpaid edge
+were outside $P_0$, the chosen edge would belong to $P_0$.
+Exchanging the two decreases $|Q\cap P_0|$, a contradiction.
+This proves coverage of $B\ol P_0$.
+
+Every edge in $X$ meeting $Q$ is also paid for, since the
+mark of a chosen edge belongs to two members of $B$ already.
+This is where pairing before the choice of $P$ is useful.
+
+\newsec{4}{Paying for all unpaired edges}
+Consider the unpaid part of $X$. Whenever an edge with an
+available vertex remains, keep that edge for a matching and
+buy every vertex in it except one available vertex.
+This covers its entire remaining neighbourhood, including
+the edge itself, since the omitted vertex is private in $X$.
+Discard all paid edges and repeat. The kept edges are
+pairwise disjoint and avoid $Q$.
+
+The surviving family $\J$ lies in $\hole$. Take a
+maximum-budget matching of $\J$ and a minimum-cost cover.
+Add this matching to the edges kept in the preceding
+paragraph, obtaining $R\subseteq X$. The cost for $X$ is
+at most $b(R)+d$ by the definition of $d$. Now $Q\cup R$
+is a matching with exactly $|P_0|$ edges in $B$. Hence
+\[
+       b(Q)+b(R)+d \ \le\ b(P)+d.
+\]
+This covers everything outside $P_0$, hence outside $P$.\hfill$\square$
+
+\newsec{5}{Avoiding the optimization}
+For Theorem~1, replace each member by the edge consisting of
+its $k$ faces. Use unit costs and the constant budget $k-1$.
+Then $\hole$ is empty. Theorem~2 gives the inequality.
+Here is a constructive proof of the time bound.
+
+Keep the auxiliary pairs fixed. Start with reference
+$P=\varnothing$. In each phase set $P_0=P\cap B$ and $Q=P_0$,
+and use the payments of Section~3. While some edge $T$ of
+$B\ol P_0$ is unpaid, there are two possibilities.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item If $T$ meets $Q$, exchange it with its mate as in
+Section~3. This strictly decreases $|Q\cap P_0|$.
+\item If $T$ avoids $Q$, restart with $P=Q\cup\{T\}$.
+The number of reference edges in $B$ has increased.
+\end{itemize}
+When $B\ol P_0$ is paid for, cover the rest of $X$ by the
+greedy part of Section~4, keeping $R$. If $|Q|+|R|>|P|$,
+restart with $P=Q\cup R$. Otherwise return the old $P$
+and the payments just made.
+
+Each restart increases $(|P\cap B|,|P|)$ lexicographically.
+There are at most $(\nu+1)^2$ phases and at most $\nu$
+exchanges per phase. Scans of the explicit incidences suffice
+for each operation. In particular the construction never
+needs to compute $\nu$.\hfill$\square$
+
+\newsec{6}{A family for which every maximum fails the marking test}
+The earlier switch argument~\cite{switch} requires one light
+face on each row of a given maximum packing, with no member
+containing two marks. Here is a separation for $k=2$.
+
+Let $G$ be a nonempty simple graph with minimum degree at least
+three and $m$ edges. Replace each edge $ab$ by a path
+$a,x,y,b$ with fresh internal vertices to obtain $G'$.
+Each new edge has a light endpoint. Write $\tau$ for vertex
+cover number on graphs. Then
+\[
+           \nu(G')=m+\nu(G),\qquad \tau(G')=m+\tau(G).
+\]
+Using both outer edges on a path gains one over the single
+edge available in every path. Such gains must be on a
+matching of $G$, and taking the middle edge elsewhere attains
+the bound. Thus every maximum uses both outer edges of some
+path. Their only light endpoints are $x,y$. The middle edge
+contains both marks.
+
+For the second identity fix the chosen original vertices
+$S$. Each path needs one internal vertex if $S$ meets its
+original edge, two otherwise. Minimize $|S|$ plus the number
+of missed original edges. This gives $\tau(G)$, since adding
+one endpoint of each miss completes a cover of $G$.
+For complete $G$ the gap $\tau(G')-\nu(G')$ is unbounded.
+
+\newsec{7}{A hereditary test with exceptions to lightness}
+Return to $k$-sets. Denote by $\hole(\F)$ the members without
+a light face, degrees measured in $\F$.
+It suffices for the packing exception that
+\[
+          \tau(\J)\le(k-1)\nu(\J)
+                \qquad(\J\subseteq\hole(\F)).
+\]
+Indeed this gives $d=0$ in Theorem~2. It also works in every
+subfamily $\F'$ because $\hole(\F')\subseteq\hole(\F)$.
+
+One may first strip from $\hole(\F)$ any row with a face
+private among the remaining rows, repeatedly. If the
+displayed condition holds on all subfamilies of the result,
+then it held before stripping. To see this, reverse a single
+step. In any subfamily containing the restored row, buy its
+$k-1$ other faces and keep that row in the packing. All
+survivors now avoid it. Apply the bound on the smaller family.
+
+For example, after stripping it suffices to have two light
+faces on every remaining row, with degrees recomputed there.
+This follows from the full-cover Theorem~5 of~\cite{switch},
+since the condition persists under restriction.
+For triples another sufficient test is packing number at most
+nine~\cite{nine}. For four-sets one can use at most
+twenty-three~\cite{tt}. These bounds apply to the stripped
+family alone. They put no limit on the number of rows removed
+from it or on the number with a light face at the outset.
+
+\newsec{8}{Lifting the exception}
+Let $\F$ now consist of $K$-sets. For a core $A$ of size
+$1\le s\le K-2$, its link consists of the sets $U\ol A$
+for $U\in\F$ containing $A$. Put $k=K-s$.
+Suppose the link admits the packing exception with packing
+$P$ and cover $C$. Following the link reduction of Davis and
+contributors~\cite{link}, in the form of~\cite{switch},
+take the packing $\{A\cup T:T\in P\}$ and buy
+\[
+    \{A\cup f:f\in C\}\ \cup\
+    \{(A\ol\{a\})\cup T:a\in A,\ T\in P\}.
+\]
+Discard any unused faces of $C$ before lifting. The cost is at
+most $(k-1+s)|P|=(K-1)|P|$. All members through $A$ are paid
+for, including the lifted packing since $s>0$. Any member
+touching a lifted row along a face missing a point of $A$ is
+paid for by the second collection. All surviving members
+therefore avoid the lifted packing.
+
+\newsec{9}{The decomposition consequence}
+\heading{Corollary 3}
+Suppose $\F$ can be emptied by steps that choose such a core,
+test its current link by Theorem~1 or the sufficient condition
+of Section~7, and delete every member through the core.
+Then $\tau(\F)\le(K-1)\nu(\F)$.
+
+\heading{Proof}
+Use Section~8 at each step and discard all paid members.
+This may delete more than planned. All later links are then
+subfamilies of the planned links, so the hypotheses still
+apply. Skip empty links. The lifted packings combine without
+repeating a face. Adding the costs proves the claim.
+\hfill$\square$
+
+For the light-face test alone, the order can be chosen
+greedily when one exists. After any allowed step the old
+schedule is still valid, possibly with empty steps.
+For fixed $K$ one may enumerate cores in the current members.
+This gives a polynomial procedure on explicit input.
+
+\heading{Erdős--Sauer}
+Let $H$ be a simple $r$-uniform hypergraph on $n$ vertices,
+$r\ge2$. Apply the corollary with $K=r+1$ to the family of
+all simplices of $H$, those $K$-sets with every $r$-face in
+$H$. Under the stated hypothesis, the resulting packing $M$
+and cover give
+\[
+                 |H|-r|M|\ \le\ \ex_r(n,\K),
+\]
+since deleting the cover leaves no simplex.
+Partition $H$ into one complete hypergraph per packed simplex
+and one per unused edge. The left side counts these pieces.
+This is the bound in Problem~719~\cite{er,bloom} for the
+specified class of inputs.
+
+\newsec{10}{Reproducibility and scope}
+The article, source code and finite checks are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the root.
+The checks cover the $573$ graphs and $321$ triple systems on
+five labelled vertices satisfying the local hypothesis on
+hypergraph edges in Section~2 with unit costs and budgets
+$|e|-1$. They exercise both kinds of restart. The script also
+checks all $2048$ subfamilies of the sets of sizes two through
+four on four points with specified nonuniform costs, and
+$3088$ nonempty set-family links with one- or two-point cores.
+The checks include fifteen intentional errors.
+The general arguments above are independent of these tests.
+
+The full-cover applications of Section~7 use the cited
+bounds only for the corresponding optional tests.
+Theorem~1 and the light-face version of Corollary~3 do not
+depend on those computations.
+
+\heading{Authorship}
+Javi Lopez directed the research with extensive assistance
+from OpenAI Codex in discovery, mathematical arguments,
+programming, checks, drafting and revision.
+
+\newpage
+\sect{11}{Two further consequences}
+\heading{An additive bound}
+In an arbitrary deletion schedule as in Section~9, allow the
+planned links to fail the test and let $d_i$ be the defect of
+Section~2 on the face hypergraph of the $i$th planned link,
+with unit costs and the usual budgets. The defect cannot
+increase when a link shrinks, by the inclusion of Section~7.
+Applying Theorem~2 and the same lifting argument gives
+\[
+  \tau(\F)\le (K-1)\nu(\F)+\sum_i d_i .
+\]
+For a family of simplices, the number of pieces in the
+corresponding decomposition is at most the extremal number
+plus this sum.
+
+\heading{A necessary condition in rank four}
+Suppose $\F$ is an inclusion-minimal family of four-sets
+violating $\tau\le 3\nu$. In every nonempty link at a single
+point or a pair the defect must be positive. Indeed, a zero
+defect permits Section~8, after which minimality supplies
+the full bound for the strictly smaller residual family.
+
+In a point link, the triples all of whose pairs have link
+degree at least three must therefore contain a subfamily
+violating $\tau\le2\nu$. In particular these triples have
+packing number at least ten by~\cite{nine}. In a pair link,
+take the graph induced by the vertices of degree at least
+three in that link. It must contain an odd cycle, since
+otherwise every subgraph has vertex cover number equal to
+matching number by Kőnig's theorem. These conditions concern
+the stronger covering inequality on arbitrary four-sets.
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{switch} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-switches/blob/b34effea26c7ea733796237379eba0e2949d543e/paper.pdf}{Switches in links of simplex families}.
+18 December 2026. Sections~1--2, 6--9.
+\bibitem{nine} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}.
+Theorem~1.
+\bibitem{tt} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-twenty-three/blob/1cdd2979f1fab9fd198f8cba680d5607010e5f8e/paper.pdf}{Conflicts of private replacements and twenty-three four-sets}.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\end{thebibliography}
+\endgroup
+\end{document}
